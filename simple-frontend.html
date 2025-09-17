@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OT Performance Assurance</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%F0%9F%8F%AD%3C/text%3E%3C/svg%3E"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./mock-api.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef6ff',
+                            100: '#d9eefe',
+                            200: '#b7dcfd',
+                            300: '#89c2fc',
+                            400: '#56a3f8',
+                            500: '#2f86f6',
+                            600: '#1f6fde',
+                            700: '#1a57b1',
+                            800: '#1a468c',
+                            900: '#1a3b73'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 p-8 transition-colors duration-300" id="root">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">OT Performance Assurance</h1>
+            <div class="flex items-center space-x-2">
+                <button id="themeToggle" class="px-3 py-2 rounded border text-sm bg-white hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700">
+                    Toggle Dark Mode
+                </button>
+            </div>
+        </div>
+        
+        <!-- Plant Overview -->
+        <div class="bg-gradient-to-r from-brand-50 to-indigo-50 rounded-lg shadow p-6 mb-6 dark:from-gray-800 dark:to-gray-700">
+            <h2 class="text-xl font-semibold mb-4 text-brand-700 dark:text-brand-300">🏭 Deloitte Chemical Plant - Houston</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">500,000 tons/year ethylene production facility with 4 process units</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                <div class="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                    <div class="font-semibold text-blue-700">Unit 100 - Furnace</div>
+                    <div class="text-gray-600 dark:text-gray-300">Ethylene Cracking Furnaces</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">F-101A/B/C/D</div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                    <div class="font-semibold text-green-700">Unit 200 - Separation</div>
+                    <div class="text-gray-600 dark:text-gray-300">Compression & Distillation</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">C-201, T-201-T206</div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                    <div class="font-semibold text-orange-700">Unit 300 - Utilities</div>
+                    <div class="text-gray-600 dark:text-gray-300">Boilers, Pumps, Cooling</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">B-301, P-301</div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                    <div class="font-semibold text-purple-700">Unit 400 - Storage</div>
+                    <div class="text-gray-600 dark:text-gray-300">Product Storage & Loading</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">T-401, T-402</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plant Visibility Dashboard -->
+        <div class="bg-gradient-to-r from-brand-50 to-indigo-50 rounded-lg shadow p-6 mb-6 dark:from-gray-800 dark:to-gray-700">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold text-blue-800 dark:text-blue-300">📊 Plant Visibility Dashboard</h2>
+                <button id="loadVisibilityBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600">
+                    Analyze Plant Coverage
+                </button>
+            </div>
+            <div id="visibilityResult" class="mt-4"></div>
+        </div>
+
+        <!-- OT Discovery API -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">🔍 OT Discovery API</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Discover and ingest new OT data from various sources to expand plant visibility</p>
+            
+            <!-- Discovery Sources -->
+            <div class="mb-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 dark:from-gray-700 dark:to-gray-600 rounded-lg">
+                <h3 class="font-semibold text-green-800 dark:text-green-300 mb-3">Discovery Sources</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                        <div class="font-semibold text-sm text-blue-700">Network Discovery</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400 mb-2">Scan network for OT devices</div>
+                        <button id="discoverNetworkBtn" class="bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600">
+                            Discover Devices
+                        </button>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                        <div class="font-semibold text-sm text-green-700">File Upload</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400 mb-2">Upload OT data files</div>
+                        <button id="uploadFileBtn" class="bg-green-600 text-white px-3 py-1 rounded text-xs hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600">
+                            Upload Data
+                        </button>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-3 rounded border dark:border-gray-600">
+                        <div class="font-semibold text-sm text-purple-700">API Integration</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400 mb-2">Connect to OT systems</div>
+                        <button id="connectAPIBtn" class="bg-purple-600 text-white px-3 py-1 rounded text-xs hover:bg-purple-700 dark:bg-purple-700 dark:hover:bg-purple-600">
+                            Connect API
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mock Discovery Data -->
+            <div class="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/30 rounded-lg">
+                <h3 class="font-semibold text-yellow-800 dark:text-yellow-300 mb-3">Mock Discovery Data</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-sm">
+                    <button id="discoverFurnaceBtn" class="bg-orange-600 text-white px-3 py-2 rounded hover:bg-orange-700 dark:bg-orange-700 dark:hover:bg-orange-600">
+                        Discover Furnace F-101B
+                    </button>
+                    <button id="discoverCompressorBtn" class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600">
+                        Discover Compressor C-202
+                    </button>
+                    <button id="discoverColumnBtn" class="bg-green-600 text-white px-3 py-2 rounded hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600">
+                        Discover Column T-202
+                    </button>
+                    <button id="discoverSafetyBtn" class="bg-red-600 text-white px-3 py-2 rounded hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600">
+                        Discover ESD System
+                    </button>
+                    <button id="discoverUtilityBtn" class="bg-purple-600 text-white px-3 py-2 rounded hover:bg-purple-700 dark:bg-purple-700 dark:hover:bg-purple-600">
+                        Discover Cooling Tower
+                    </button>
+                </div>
+                <div class="mt-3">
+                    <button id="discoverAllMissingBtn" class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900 dark:bg-gray-700 dark:hover:bg-gray-600">
+                        Discover All Missing Equipment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Discovery Results -->
+            <div id="discoveryResult" class="mt-4"></div>
+        </div>
+
+        <!-- Asset Canonicalization -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">🔄 Asset Canonicalization</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Process discovered and existing OT data into a unified canonical graph</p>
+            
+            <!-- Multi-Source Data -->
+            <div class="mb-6 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg">
+                <h3 class="font-semibold text-blue-800 dark:text-blue-300 mb-3">Multi-Source OT Data Integration</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-sm">
+                    <button id="loadHistorianBtn" class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700">
+                        Historian Data
+                    </button>
+                    <button id="loadPLCBtn" class="bg-green-600 text-white px-3 py-2 rounded hover:bg-green-700">
+                        PLC Data
+                    </button>
+                    <button id="loadPandIDBtn" class="bg-purple-600 text-white px-3 py-2 rounded hover:bg-purple-700">
+                        P&ID Data
+                    </button>
+                    <button id="loadCMMSBtn" class="bg-orange-600 text-white px-3 py-2 rounded hover:bg-orange-700">
+                        CMMS Data
+                    </button>
+                    <button id="loadDCSBtn" class="bg-red-600 text-white px-3 py-2 rounded hover:bg-red-700">
+                        DCS Data
+                    </button>
+                </div>
+                <div class="mt-3">
+                    <button id="loadAllSourcesBtn" class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900">
+                        Load All Sources & Canonicalize
+                    </button>
+                </div>
+            </div>
+
+            <!-- Canonicalization Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <button id="viewCanonicalBtn" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 mb-4 dark:bg-indigo-700 dark:hover:bg-indigo-600">
+                        View Canonical Items
+                    </button>
+                    <button id="viewPendingBtn" class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700 mb-4 ml-2 dark:bg-yellow-700 dark:hover:bg-yellow-600">
+                        View Pending Review
+                    </button>
+                </div>
+                <div>
+                    <button id="publishBtn" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 mb-4 dark:bg-green-700 dark:hover:bg-green-600">
+                        Publish Pending Items
+                    </button>
+                    <button id="refreshCanonicalBtn" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 mb-4 ml-2 dark:bg-gray-700 dark:hover:bg-gray-600">
+                        Refresh View
+                    </button>
+                </div>
+            </div>
+            <div id="canonicalResult" class="mt-4"></div>
+        </div>
+
+        <!-- Plant Mapping -->
+        <div class="bg-gradient-to-r from-green-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 rounded-lg shadow p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold text-green-800 dark:text-green-300">🗺️ Plant Mapping & 4D Visualization</h2>
+                <button id="generateMapBtn" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600">
+                    Generate Plant Map
+                </button>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Create interactive 4D plant visualization based on canonicalized OT data</p>
+            
+            <!-- Mapping Controls -->
+            <div class="mb-6 p-4 bg-white dark:bg-gray-800 rounded-lg border dark:border-gray-600">
+                <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-3">Mapping Options</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="showProcessFlow" checked class="mr-2">
+                        <label for="showProcessFlow" class="text-sm">Process Flow</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="showControlLoops" checked class="mr-2">
+                        <label for="showControlLoops" class="text-sm">Control Loops</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="showSafetySystems" checked class="mr-2">
+                        <label for="showSafetySystems" class="text-sm">Safety Systems</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="showMaintenance" class="mr-2">
+                        <label for="showMaintenance" class="text-sm">Maintenance Status</label>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button id="view3DMapBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mr-2">
+                        View 3D Plant
+                    </button>
+                    <button id="viewProcessFlowBtn" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 mr-2">
+                        Process Flow Diagram
+                    </button>
+                    <button id="viewCrownJewelBtn" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                        Crown Jewel Paths
+                    </button>
+                </div>
+            </div>
+
+            <!-- Map Visualization Area -->
+            <div id="mapResult" class="mt-4"></div>
+        </div>
+
+        <!-- Audit Ledger -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">📋 Audit Ledger</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Immutable audit trail for all system changes and approvals</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <button id="addToLedgerBtn" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 mb-4">
+                        Add to Ledger
+                    </button>
+                    <button id="viewLedgerBtn" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 mb-4 ml-2">
+                        View Ledger
+                    </button>
+                </div>
+                <div>
+                    <input type="text" id="ledgerInput" placeholder="Enter ledger entry..." 
+                           class="border border-gray-300 rounded px-3 py-2 w-full mb-4">
+                </div>
+            </div>
+            <div id="ledgerResult" class="mt-4"></div>
+        </div>
+
+        <!-- API Status -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">🔧 System Status</h2>
+            <button id="pingBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600">
+                Test API Connection
+            </button>
+            <pre id="result" class="mt-4 bg-gray-100 dark:bg-gray-900 dark:text-gray-100 p-4 rounded text-sm"></pre>
+        </div>
+
+        <!-- Features Overview -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold mb-4">System Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-2">✅ Implemented</h3>
+                    <ul class="space-y-1 text-gray-700 dark:text-gray-300 text-sm">
+                        <li>• <strong>Multi-Source Data Integration:</strong></li>
+                        <li>  - OSIsoft PI Historian (tag metadata)</li>
+                        <li>  - Siemens/Allen-Bradley PLC (I/O config)</li>
+                        <li>  - AutoCAD/SmartPlant P&ID (process objects)</li>
+                        <li>  - SAP PM/Maximo CMMS (maintenance data)</li>
+                        <li>  - Honeywell/Emerson DCS (control loops)</li>
+                        <li>• Asset Canonicalization with confidence scoring</li>
+                        <li>• Canonical ID generation (CANON::SITE::UNIT::SYSTEM::TYPE::CODE)</li>
+                        <li>• SME review queue for low-confidence items</li>
+                        <li>• Audit ledger with SHA-256 chain</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-2">🚧 Coming Next</h3>
+                    <ul class="space-y-1 text-gray-700 dark:text-gray-300 text-sm">
+                        <li>• Loop reconstruction (Sensor→Controller→Actuator)</li>
+                        <li>• Crown Jewel Path computation</li>
+                        <li>• Documentation freshness index</li>
+                        <li>• Performance KPIs and dashboards</li>
+                        <li>• Evidence pack generation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark mode persistence
+        (function() {
+            const root = document.documentElement;
+            const stored = localStorage.getItem('theme');
+            if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                root.classList.add('dark');
+            }
+        })();
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const root = document.documentElement;
+            const isDark = root.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+        let sampleData = [];
+        
+        // API Status
+        document.getElementById('pingBtn').addEventListener('click', async () => {
+            const result = document.getElementById('result');
+            try {
+                const response = await fetch('http://localhost:8000/health');
+                const data = await response.json();
+                result.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+            }
+        });
+
+        // Publish Pending Items
+        document.getElementById('publishBtn').addEventListener('click', async () => {
+            const result = document.getElementById('canonicalResult');
+            try {
+                // Get pending items
+                const response = await fetch('http://localhost:8000/canon/items');
+                const data = await response.json();
+                
+                if (data.pending_review.length === 0) {
+                    result.innerHTML = `<div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded">No pending items to publish.</div>`;
+                    return;
+                }
+                
+                // Publish all pending items
+                const pendingIds = data.pending_review.map(item => item.canonical_id);
+                const publishResponse = await fetch('http://localhost:8000/canon/publish', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(pendingIds)
+                });
+                const publishData = await publishResponse.json();
+                
+                result.innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                        <strong>Publishing Complete!</strong> ${publishData.published} items published to canonical graph.
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+
+        // Refresh Canonical View
+        document.getElementById('refreshCanonicalBtn').addEventListener('click', async () => {
+            await viewCanonicalItems();
+        });
+
+        // Plant Mapping Functions
+        document.getElementById('generateMapBtn').addEventListener('click', async () => {
+            const result = document.getElementById('mapResult');
+            try {
+                // Get plant mapping data from backend
+                const response = await fetch('http://localhost:8000/canon/plant-mapping');
+                const data = await response.json();
+                
+                const processFlow = document.getElementById('showProcessFlow').checked;
+                const controlLoops = document.getElementById('showControlLoops').checked;
+                const safetySystems = document.getElementById('showSafetySystems').checked;
+                const maintenance = document.getElementById('showMaintenance').checked;
+                
+                result.innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                        <strong>Plant Map Generated!</strong> Based on ${data.canonical_items_count} canonical items
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border">
+                        <h4 class="font-semibold mb-3">Plant Visualization Options</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                    <span class="text-sm">Process Flow Diagram</span>
+                                    <span class="text-xs text-gray-500">${processFlow ? 'Enabled' : 'Disabled'}</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                    <span class="text-sm">Control Loops</span>
+                                    <span class="text-xs text-gray-500">${controlLoops ? 'Enabled' : 'Disabled'}</span>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between p-2 bg-red-50 rounded">
+                                    <span class="text-sm">Safety Systems</span>
+                                    <span class="text-xs text-gray-500">${safetySystems ? 'Enabled' : 'Disabled'}</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">Maintenance Status</span>
+                                    <span class="text-xs text-gray-500">${maintenance ? 'Enabled' : 'Disabled'}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-gray-50 rounded">
+                            <p class="text-sm text-gray-600">Ready to generate interactive plant visualization with selected layers.</p>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+
+        document.getElementById('view3DMapBtn').addEventListener('click', () => {
+            const result = document.getElementById('mapResult');
+            result.innerHTML = `
+                <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
+                    <strong>3D Plant Visualization</strong>
+                </div>
+                <div class="bg-gray-100 p-8 rounded-lg text-center">
+                    <div class="text-6xl mb-4">🏭</div>
+                    <h3 class="text-xl font-semibold mb-2">3D Plant Model</h3>
+                    <p class="text-gray-600 mb-4">Interactive 3D visualization of the Deloitte Chemical Plant</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <div class="bg-white p-3 rounded border">
+                            <div class="font-semibold text-blue-700">Unit 100</div>
+                            <div class="text-xs text-gray-600">Furnace Area</div>
+                            <div class="text-xs text-green-600">✓ Mapped</div>
+                        </div>
+                        <div class="bg-white p-3 rounded border">
+                            <div class="font-semibold text-green-700">Unit 200</div>
+                            <div class="text-xs text-gray-600">Separation</div>
+                            <div class="text-xs text-green-600">✓ Mapped</div>
+                        </div>
+                        <div class="bg-white p-3 rounded border">
+                            <div class="font-semibold text-orange-700">Unit 300</div>
+                            <div class="text-xs text-gray-600">Utilities</div>
+                            <div class="text-xs text-green-600">✓ Mapped</div>
+                        </div>
+                        <div class="bg-white p-3 rounded border">
+                            <div class="font-semibold text-purple-700">Unit 400</div>
+                            <div class="text-xs text-gray-600">Storage</div>
+                            <div class="text-xs text-green-600">✓ Mapped</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500">
+                        * 3D model would show real-time equipment status, process flows, and safety systems
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('viewProcessFlowBtn').addEventListener('click', () => {
+            const result = document.getElementById('mapResult');
+            result.innerHTML = `
+                <div class="bg-purple-100 border border-purple-400 text-purple-700 px-4 py-3 rounded mb-4">
+                    <strong>Process Flow Diagram</strong>
+                </div>
+                <div class="bg-white p-4 rounded-lg border">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="text-4xl">🔄</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="text-center">
+                            <div class="bg-blue-100 p-3 rounded border-2 border-blue-300">
+                                <div class="font-semibold">Feed</div>
+                                <div class="text-xs">Ethane →</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-green-100 p-3 rounded border-2 border-green-300">
+                                <div class="font-semibold">Furnace</div>
+                                <div class="text-xs">F-101A/B/C/D</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-orange-100 p-3 rounded border-2 border-orange-300">
+                                <div class="font-semibold">Product</div>
+                                <div class="text-xs">Ethylene →</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500 text-center">
+                        * Process flow shows material flow, control loops, and safety systems
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('viewCrownJewelBtn').addEventListener('click', () => {
+            const result = document.getElementById('mapResult');
+            result.innerHTML = `
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                    <strong>Crown Jewel Paths</strong>
+                </div>
+                <div class="bg-white p-4 rounded-lg border">
+                    <div class="space-y-3">
+                        <div class="bg-red-50 p-3 rounded border border-red-200">
+                            <div class="font-semibold text-red-800">Critical Path 1: Ethylene Production</div>
+                            <div class="text-sm text-gray-600">F-101A → C-201 → T-201 → T-202</div>
+                            <div class="text-xs text-red-600">High Priority - Production Critical</div>
+                        </div>
+                        <div class="bg-yellow-50 p-3 rounded border border-yellow-200">
+                            <div class="font-semibold text-yellow-800">Safety Path 1: ESD System</div>
+                            <div class="text-sm text-gray-600">ESD-001 → F-101A/B/C/D → Emergency Shutdown</div>
+                            <div class="text-xs text-yellow-600">Safety Critical - Must Maintain</div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded border border-blue-200">
+                            <div class="font-semibold text-blue-800">Utility Path 1: Cooling System</div>
+                            <div class="text-sm text-gray-600">CT-301 → P-301 → Process Cooling</div>
+                            <div class="text-xs text-blue-600">Infrastructure Critical</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500">
+                        * Crown jewel paths identify critical equipment and dependencies for business continuity
+                    </div>
+                </div>
+            `;
+        });
+
+        // OT Discovery API Functions
+        let discoveredItems = [];
+
+        // Network Discovery
+        document.getElementById('discoverNetworkBtn').addEventListener('click', async () => {
+            const result = document.getElementById('discoveryResult');
+            try {
+                const response = await fetch('http://localhost:8000/canon/discover-equipment?equipment_type=all');
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
+                        <strong>Network Discovery Complete!</strong> Found ${data.discovered_count} devices on the network.
+                    </div>
+                    <div class="space-y-2">
+                        ${data.discovered_items.slice(0, 5).map(item => `
+                            <div class="bg-gray-50 p-3 rounded border">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="font-medium text-sm">${item.device_name || item.name || item.loop_name || item.asset_name}</div>
+                                        <div class="text-xs text-gray-600">${item.device_type || item.type || 'Equipment'}</div>
+                                        <div class="text-xs text-gray-500">IP: ${item.ip_address || 'N/A'} | Status: ${item.status || 'N/A'}</div>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-800">DISCOVERED</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${data.discovered_items.length > 5 ? `<div class="text-center text-sm text-gray-500">... and ${data.discovered_items.length - 5} more devices</div>` : ''}
+                    </div>
+                `;
+                discoveredItems = data.discovered_items;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+
+        // File Upload
+        document.getElementById('uploadFileBtn').addEventListener('click', async () => {
+            const result = document.getElementById('discoveryResult');
+            result.innerHTML = `
+                <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded">
+                    <strong>File Upload Simulation</strong><br>
+                    In a real implementation, this would open a file upload dialog and process uploaded OT data files.
+                </div>
+            `;
+        });
+
+        // API Integration
+        document.getElementById('connectAPIBtn').addEventListener('click', async () => {
+            const result = document.getElementById('discoveryResult');
+            result.innerHTML = `
+                <div class="bg-purple-100 border border-purple-400 text-purple-700 px-4 py-3 rounded">
+                    <strong>API Integration Simulation</strong><br>
+                    In a real implementation, this would connect to OT system APIs (Honeywell, Siemens, etc.) and discover equipment.
+                </div>
+            `;
+        });
+
+        // Mock Discovery Buttons
+        document.getElementById('discoverFurnaceBtn').addEventListener('click', async () => {
+            await discoverEquipment('furnace', 'Furnace F-101B');
+        });
+
+        document.getElementById('discoverCompressorBtn').addEventListener('click', async () => {
+            await discoverEquipment('compressor', 'Compressor C-202');
+        });
+
+        document.getElementById('discoverColumnBtn').addEventListener('click', async () => {
+            await discoverEquipment('column', 'Column T-202');
+        });
+
+        document.getElementById('discoverSafetyBtn').addEventListener('click', async () => {
+            await discoverEquipment('safety', 'ESD System');
+        });
+
+        document.getElementById('discoverUtilityBtn').addEventListener('click', async () => {
+            await discoverEquipment('utility', 'Cooling Tower CT-301');
+        });
+
+        document.getElementById('discoverAllMissingBtn').addEventListener('click', async () => {
+            await discoverEquipment('all', 'All Missing Equipment');
+        });
+
+        async function discoverEquipment(equipmentType, displayName) {
+            const result = document.getElementById('discoveryResult');
+            try {
+                const response = await fetch(`http://localhost:8000/canon/discover-equipment?equipment_type=${equipmentType}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${data.error}</div>`;
+                    return;
+                }
+                
+                result.innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                        <strong>Discovery Complete!</strong> Found ${data.discovered_count} ${displayName} equipment.
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        ${data.discovered_items.map(item => `
+                            <div class="bg-gray-50 p-3 rounded border">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="font-medium text-sm">${item.device_name || item.name || item.loop_name || item.asset_name}</div>
+                                        <div class="text-xs text-gray-600">${item.device_type || item.type || 'Equipment'}</div>
+                                        <div class="text-xs text-gray-500">${item.location || item.functional_location || 'Location TBD'}</div>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-800">DISCOVERED</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="ingestDiscovered()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                            Ingest into Canonicalizer
+                        </button>
+                        <button onclick="viewDiscovered()" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">
+                            View Details
+                        </button>
+                    </div>
+                `;
+                discoveredItems = data.discovered_items;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Ingest discovered items into canonicalizer
+        window.ingestDiscovered = async function() {
+            const result = document.getElementById('discoveryResult');
+            try {
+                const response = await fetch('http://localhost:8000/canon/ingest-discovered', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(discoveredItems)
+                });
+                const data = await response.json();
+                
+                result.innerHTML += `
+                    <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mt-4">
+                        <strong>Ingestion Complete!</strong><br>
+                        Ingested: ${data.ingested_count} items | Published: ${data.published} | Pending Review: ${data.pending_review}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML += `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mt-4">Error: ${error.message}</div>`;
+            }
+        };
+
+        // View discovered items details
+        window.viewDiscovered = function() {
+            const result = document.getElementById('discoveryResult');
+            result.innerHTML += `
+                <div class="bg-gray-50 p-4 rounded border mt-4">
+                    <h4 class="font-semibold mb-2">Discovered Items Details</h4>
+                    <div class="space-y-2">
+                        ${discoveredItems.map(item => `
+                            <div class="text-xs text-gray-600 p-2 bg-white rounded">
+                                <div class="font-medium">${item.device_name || item.name || item.loop_name || item.asset_name}</div>
+                                <div>Type: ${item.device_type || item.type || 'Equipment'}</div>
+                                <div>Location: ${item.location || item.functional_location || 'TBD'}</div>
+                                ${item.ip_address ? `<div>IP: ${item.ip_address}</div>` : ''}
+                                ${item.vendor ? `<div>Vendor: ${item.vendor}</div>` : ''}
+                                ${item.model ? `<div>Model: ${item.model}</div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        };
+
+        // Load Plant Visibility Dashboard
+        document.getElementById('loadVisibilityBtn').addEventListener('click', async () => {
+            const result = document.getElementById('visibilityResult');
+            try {
+                const response = await fetch('http://localhost:8000/canon/plant-visibility');
+                const data = await response.json();
+                
+                if (data.error) {
+                    result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${data.error}</div>`;
+                    return;
+                }
+                
+                result.innerHTML = `
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <!-- Overall Metrics -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-4 text-gray-800">Overall Plant Visibility</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div class="bg-blue-50 p-4 rounded border">
+                                    <div class="text-2xl font-bold text-blue-600">${data.overall_metrics.overall_coverage}%</div>
+                                    <div class="text-sm text-gray-600">Overall Coverage</div>
+                                    <div class="text-xs text-gray-500">${data.overall_metrics.mapped_equipment}/${data.overall_metrics.total_equipment} equipment</div>
+                                </div>
+                                <div class="bg-red-50 p-4 rounded border">
+                                    <div class="text-2xl font-bold text-red-600">${data.overall_metrics.critical_coverage}%</div>
+                                    <div class="text-sm text-gray-600">Critical Equipment</div>
+                                    <div class="text-xs text-gray-500">${data.overall_metrics.critical_equipment_mapped}/${data.overall_metrics.critical_equipment_total} critical</div>
+                                </div>
+                                <div class="bg-yellow-50 p-4 rounded border">
+                                    <div class="text-2xl font-bold text-yellow-600">${data.overall_metrics.safety_coverage}%</div>
+                                    <div class="text-sm text-gray-600">Safety Systems</div>
+                                    <div class="text-xs text-gray-500">${data.overall_metrics.safety_systems_mapped}/${data.overall_metrics.safety_systems_total} systems</div>
+                                </div>
+                                <div class="bg-green-50 p-4 rounded border">
+                                    <div class="text-2xl font-bold text-green-600">${data.data_sources.historian.total_tags + data.data_sources.plc.total_points + data.data_sources.pandid.total_objects + data.data_sources.cmm.total_assets + data.data_sources.dcs.total_loops}</div>
+                                    <div class="text-sm text-gray-600">Data Points</div>
+                                    <div class="text-xs text-gray-500">Across all sources</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Unit Coverage -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-4 text-gray-800">Unit Coverage Analysis</h3>
+                            <div class="space-y-4">
+                                ${data.units.map(unit => `
+                                    <div class="bg-gray-50 p-4 rounded border">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <div>
+                                                <div class="font-semibold text-gray-800">${unit.unit_name}</div>
+                                                <div class="text-sm text-gray-600">${unit.description}</div>
+                                            </div>
+                                            <div class="text-right">
+                                                <div class="text-2xl font-bold ${unit.coverage_percentage >= 50 ? 'text-green-600' : unit.coverage_percentage >= 25 ? 'text-yellow-600' : 'text-red-600'}">${unit.coverage_percentage}%</div>
+                                                <div class="text-xs text-gray-500">${unit.mapped_equipment}/${unit.total_equipment} equipment</div>
+                                            </div>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                                            <div class="bg-blue-600 h-2 rounded-full" style="width: ${unit.coverage_percentage}%"></div>
+                                        </div>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <div class="text-sm font-medium text-green-700 mb-2">✅ Mapped Equipment (${unit.mapped_equipment})</div>
+                                                <div class="space-y-1">
+                                                    ${unit.equipment.slice(0, 3).map(equip => `
+                                                        <div class="text-xs text-gray-600 flex justify-between">
+                                                            <span>${equip.tag} - ${equip.name}</span>
+                                                            <span class="px-2 py-1 rounded text-xs ${equip.criticality === 'CRITICAL' ? 'bg-red-100 text-red-800' : equip.criticality === 'HIGH' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">${equip.criticality}</span>
+                                                        </div>
+                                                    `).join('')}
+                                                    ${unit.equipment.length > 3 ? `<div class="text-xs text-gray-400">... and ${unit.equipment.length - 3} more</div>` : ''}
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-red-700 mb-2">❌ Missing Equipment (${unit.total_equipment - unit.mapped_equipment})</div>
+                                                <div class="space-y-1">
+                                                    ${unit.missing_equipment.slice(0, 3).map(equip => `
+                                                        <div class="text-xs text-gray-600 flex justify-between">
+                                                            <span>${equip.tag} - ${equip.name}</span>
+                                                            <span class="px-2 py-1 rounded text-xs ${equip.criticality === 'CRITICAL' ? 'bg-red-100 text-red-800' : equip.criticality === 'HIGH' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">${equip.criticality}</span>
+                                                        </div>
+                                                    `).join('')}
+                                                    ${unit.missing_equipment.length > 3 ? `<div class="text-xs text-gray-400">... and ${unit.missing_equipment.length - 3} more</div>` : ''}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Safety Systems -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-4 text-gray-800">Safety Systems Coverage</h3>
+                            <div class="bg-red-50 p-4 rounded border">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="font-semibold text-red-800">Safety Systems</div>
+                                    <div class="text-2xl font-bold text-red-600">${data.safety_systems.coverage_percentage}%</div>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                                    <div class="bg-red-600 h-2 rounded-full" style="width: ${data.safety_systems.coverage_percentage}%"></div>
+                                </div>
+                                <div class="space-y-2">
+                                    ${data.safety_systems.systems.map(system => `
+                                        <div class="flex justify-between items-center p-2 bg-white rounded">
+                                            <div>
+                                                <div class="font-medium text-sm">${system.system_name}</div>
+                                                <div class="text-xs text-gray-600">${system.components.join(', ')}</div>
+                                            </div>
+                                            <div class="flex items-center space-x-2">
+                                                <span class="px-2 py-1 text-xs rounded ${system.status === 'MAPPED' ? 'bg-green-100 text-green-800' : system.status === 'PARTIAL' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}">${system.status}</span>
+                                                <span class="px-2 py-1 text-xs rounded ${system.criticality === 'CRITICAL' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}">${system.criticality}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Sources -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-4 text-gray-800">Data Source Coverage</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                                ${Object.entries(data.data_sources).map(([source, info]) => `
+                                    <div class="bg-gray-50 p-3 rounded border">
+                                        <div class="font-semibold text-sm">${source.toUpperCase()}</div>
+                                        <div class="text-2xl font-bold text-blue-600">${info.total_tags || info.total_points || info.total_objects || info.total_assets || info.total_loops}</div>
+                                        <div class="text-xs text-gray-600">${info.coverage}</div>
+                                        <div class="text-xs text-gray-500">${info.status}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="bg-yellow-50 p-4 rounded border">
+                            <h3 class="text-lg font-semibold mb-2 text-yellow-800">📋 Recommendations</h3>
+                            <div class="space-y-2 text-sm text-gray-700">
+                                <div>• <strong>Priority 1:</strong> Add missing critical equipment (F-101B/C/D, C-202/203, T-202-T206)</div>
+                                <div>• <strong>Priority 2:</strong> Implement safety systems (ESD, Fire & Gas, Pressure Relief)</div>
+                                <div>• <strong>Priority 3:</strong> Add supporting systems (Electrical, Instrument Air, Cooling Water)</div>
+                                <div>• <strong>Priority 4:</strong> Expand data sources to include more equipment types</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+
+        // Load Multi-Source Data
+        let multiSourceData = {};
+
+        // Load Historian Data
+        document.getElementById('loadHistorianBtn').addEventListener('click', async () => {
+            await loadDataSource('historian_data', 'OSIsoft PI Historian');
+        });
+
+        // Load PLC Data
+        document.getElementById('loadPLCBtn').addEventListener('click', async () => {
+            await loadDataSource('plc_data', 'Siemens TIA Portal / Allen-Bradley');
+        });
+
+        // Load P&ID Data
+        document.getElementById('loadPandIDBtn').addEventListener('click', async () => {
+            await loadDataSource('pandid_data', 'AutoCAD P&ID / SmartPlant P&ID');
+        });
+
+        // Load CMMS Data
+        document.getElementById('loadCMMSBtn').addEventListener('click', async () => {
+            await loadDataSource('cmm_data', 'SAP PM / Maximo CMMS');
+        });
+
+        // Load DCS Data
+        document.getElementById('loadDCSBtn').addEventListener('click', async () => {
+            await loadDataSource('dcs_data', 'Honeywell Experion / Emerson DeltaV');
+        });
+
+        // Load All Sources
+        document.getElementById('loadAllSourcesBtn').addEventListener('click', async () => {
+            const result = document.getElementById('canonicalResult');
+            try {
+                // Load all sample data sources
+                const response = await fetch('http://localhost:8000/canon/sample-data-sources');
+                const data = await response.json();
+                
+                // Canonicalize all sources
+                const canonicalizeResponse = await fetch('http://localhost:8000/canon/resolve-multi-source', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const canonicalizeData = await canonicalizeResponse.json();
+                
+                result.innerHTML = `
+                    <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
+                        <strong>Multi-Source Canonicalization Complete!</strong><br>
+                        Total Items: ${canonicalizeData.total_items} | Published: ${canonicalizeData.published} | Pending: ${canonicalizeData.pending_review}
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+                        ${Object.entries(canonicalizeData.source_breakdown).map(([source, stats]) => `
+                            <div class="bg-gray-50 p-3 rounded border">
+                                <div class="font-semibold text-sm">${source.replace('_', ' ').toUpperCase()}</div>
+                                <div class="text-xs text-gray-600">Processed: ${stats.items_processed}</div>
+                                <div class="text-xs text-green-600">Published: ${stats.published}</div>
+                                <div class="text-xs text-yellow-600">Pending: ${stats.pending}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="space-y-2">
+                        ${canonicalizeData.items.slice(0, 15).map(item => `
+                            <div class="bg-gray-50 p-3 rounded border ${item.confidence >= 0.8 ? 'border-green-400' : 'border-yellow-400'}">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex-1">
+                                        <div class="font-medium text-sm">${item.name}</div>
+                                        <div class="text-xs text-gray-600">${item.canonical_id}</div>
+                                        <div class="text-xs text-gray-500">
+                                            ${item.source_type.replace('_', ' ').toUpperCase()} - ${item.source_metadata} | 
+                                            ${item.unit} - ${item.system}
+                                        </div>
+                                        <div class="text-xs text-blue-600 mt-1">
+                                            ${item.type.replace('_', ' ')} | ${item.location}
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="px-2 py-1 text-xs rounded ${item.confidence >= 0.8 ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800'}">
+                                            ${(item.confidence * 100).toFixed(0)}%
+                                        </span>
+                                        <div class="text-xs text-gray-500 mt-1">
+                                            ${item.confidence >= 0.8 ? 'Published' : 'Pending Review'}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${canonicalizeData.items.length > 15 ? `<div class="text-center text-sm text-gray-500">... and ${canonicalizeData.items.length - 15} more items</div>` : ''}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+
+        async function loadDataSource(sourceType, sourceName) {
+            const result = document.getElementById('canonicalResult');
+            try {
+                const response = await fetch('http://localhost:8000/canon/sample-data-sources');
+                const data = await response.json();
+                const sourceData = data[sourceType];
+                
+                multiSourceData[sourceType] = sourceData;
+                
+                result.innerHTML = `
+                    <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
+                        <strong>${sourceName} Data Loaded!</strong>
+                    </div>
+                    <div class="space-y-3">
+                        ${Object.entries(sourceData).map(([key, value]) => {
+                            if (Array.isArray(value)) {
+                                return `
+                                    <div class="bg-gray-50 p-3 rounded border">
+                                        <div class="font-semibold text-sm">${key.replace('_', ' ').toUpperCase()}</div>
+                                        <div class="text-xs text-gray-600">${value.length} items from ${sourceName}</div>
+                                        <div class="mt-2 space-y-1">
+                                            ${value.slice(0, 5).map(item => {
+                                                const name = item.tag_name || item.symbol || item.object_id || item.asset_id || item.loop_id || 'Item';
+                                                const desc = item.description || item.comment || item.asset_name || item.loop_name || 'Description';
+                                                const location = item.location || item.physical_location || item.functional_location || '';
+                                                return `
+                                                    <div class="text-xs text-gray-500 p-2 bg-white rounded">
+                                                        <div class="font-medium">${name}</div>
+                                                        <div class="text-gray-600">${desc}</div>
+                                                        ${location ? `<div class="text-gray-400">📍 ${location}</div>` : ''}
+                                                    </div>
+                                                `;
+                                            }).join('')}
+                                            ${value.length > 5 ? `<div class="text-xs text-gray-400 text-center">... and ${value.length - 5} more items</div>` : ''}
+                                        </div>
+                                    </div>
+                                `;
+                            }
+                            return '';
+                        }).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Resolve to Canonical IDs
+        document.getElementById('resolveBtn').addEventListener('click', async () => {
+            if (sampleData.length === 0) {
+                document.getElementById('canonicalResult').innerHTML = `
+                    <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded">
+                        Please load sample data first!
+                    </div>
+                `;
+                return;
+            }
+
+            const result = document.getElementById('canonicalResult');
+            try {
+                const response = await fetch('http://localhost:8000/canon/resolve', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(sampleData)
+                });
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
+                        <strong>Canonicalization Complete!</strong><br>
+                        Published: ${data.published} | Pending Review: ${data.pending_review}
+                    </div>
+                    <div class="grid grid-cols-1 gap-3">
+                        ${data.items.map(item => `
+                            <div class="bg-gray-50 p-3 rounded border ${item.confidence >= 0.8 ? 'border-green-400' : 'border-yellow-400'}">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="font-semibold">${item.name}</div>
+                                        <div class="text-sm text-gray-600">${item.canonical_id}</div>
+                                        <div class="text-xs text-gray-500">Confidence: ${(item.confidence * 100).toFixed(1)}%</div>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs rounded ${item.confidence >= 0.8 ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800'}">
+                                        ${item.status}
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+
+        // View Canonical Items
+        document.getElementById('viewCanonicalBtn').addEventListener('click', async () => {
+            const result = document.getElementById('canonicalResult');
+            try {
+                const response = await fetch('http://localhost:8000/canon/items');
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="bg-indigo-100 border border-indigo-400 text-indigo-700 px-4 py-3 rounded mb-4">
+                        <strong>Canonical Items:</strong> ${data.total_canonical} | <strong>Pending Review:</strong> ${data.total_pending}
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold mb-2">Published Items (${data.canonical_items.length})</h4>
+                            <div class="space-y-2">
+                                ${data.canonical_items.map(item => `
+                                    <div class="bg-green-50 p-2 rounded border border-green-200">
+                                        <div class="font-medium text-sm">${item.name}</div>
+                                        <div class="text-xs text-gray-600">${item.canonical_id}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Pending Review (${data.pending_review.length})</h4>
+                            <div class="space-y-2">
+                                ${data.pending_review.map(item => `
+                                    <div class="bg-yellow-50 p-2 rounded border border-yellow-200">
+                                        <div class="font-medium text-sm">${item.name}</div>
+                                        <div class="text-xs text-gray-600">${item.canonical_id}</div>
+                                        <div class="text-xs text-yellow-600">Confidence: ${(item.confidence * 100).toFixed(1)}%</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+
+        // View Pending Review
+        document.getElementById('viewPendingBtn').addEventListener('click', async () => {
+            const result = document.getElementById('canonicalResult');
+            try {
+                const response = await fetch('http://localhost:8000/canon/items');
+                const data = await response.json();
+                
+                if (data.pending_review.length === 0) {
+                    result.innerHTML = `
+                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                            No items pending review! All items have been canonicalized.
+                        </div>
+                    `;
+                    return;
+                }
+
+                result.innerHTML = `
+                    <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-4">
+                        <strong>Items Pending SME Review:</strong> ${data.pending_review.length}
+                    </div>
+                    <div class="space-y-3">
+                        ${data.pending_review.map(item => `
+                            <div class="bg-yellow-50 p-4 rounded border border-yellow-200">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="font-semibold">${item.name}</div>
+                                        <div class="text-sm text-gray-600">${item.canonical_id}</div>
+                                        <div class="text-sm text-gray-500">${item.description || 'No description'}</div>
+                                        <div class="text-xs text-yellow-600 mt-1">Confidence: ${(item.confidence * 100).toFixed(1)}% - Needs review</div>
+                                    </div>
+                                    <button onclick="publishItem('${item.canonical_id}')" 
+                                            class="px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700">
+                                        Publish
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+
+        // Publish Item
+        window.publishItem = async (canonicalId) => {
+            try {
+                const response = await fetch('http://localhost:8000/canon/publish', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify([canonicalId])
+                });
+                const data = await response.json();
+                
+                document.getElementById('canonicalResult').innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                        <strong>Item Published!</strong> ${data.published} item(s) moved to canonical.
+                    </div>
+                `;
+            } catch (error) {
+                document.getElementById('canonicalResult').innerHTML = `
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>
+                `;
+            }
+        };
+
+        // Add to Ledger
+        document.getElementById('addToLedgerBtn').addEventListener('click', async () => {
+            const input = document.getElementById('ledgerInput');
+            const entry = input.value.trim();
+            if (!entry) {
+                document.getElementById('ledgerResult').innerHTML = `
+                    <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded">
+                        Please enter a ledger entry!
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:8000/ledger/append', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ entry: entry, timestamp: new Date().toISOString() })
+                });
+                const data = await response.json();
+                
+                document.getElementById('ledgerResult').innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                        <strong>Entry Added to Ledger!</strong><br>
+                        Block Index: ${data.index}<br>
+                        Hash: ${data.hash.substring(0, 16)}...
+                    </div>
+                `;
+                input.value = '';
+            } catch (error) {
+                document.getElementById('ledgerResult').innerHTML = `
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>
+                `;
+            }
+        });
+
+        // View Ledger
+        document.getElementById('viewLedgerBtn').addEventListener('click', async () => {
+            const result = document.getElementById('ledgerResult');
+            try {
+                const response = await fetch('http://localhost:8000/ledger/blocks');
+                const data = await response.json();
+                
+                if (data.length === 0) {
+                    result.innerHTML = `
+                        <div class="bg-gray-100 border border-gray-400 text-gray-700 px-4 py-3 rounded">
+                            Ledger is empty. Add some entries first!
+                        </div>
+                    `;
+                    return;
+                }
+
+                result.innerHTML = `
+                    <div class="bg-gray-100 border border-gray-400 text-gray-700 px-4 py-3 rounded mb-4">
+                        <strong>Audit Ledger:</strong> ${data.length} blocks
+                    </div>
+                    <div class="space-y-3">
+                        ${data.map(block => `
+                            <div class="bg-gray-50 p-3 rounded border">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="font-semibold">Block ${block.index}</div>
+                                        <div class="text-sm text-gray-600">${new Date(block.timestamp * 1000).toLocaleString()}</div>
+                                        <div class="text-xs text-gray-500">${JSON.stringify(block.payload)}</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs text-gray-500">Hash:</div>
+                                        <div class="text-xs font-mono">${block.hash.substring(0, 16)}...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error: ${error.message}</div>`;
+            }
+        });
+    </script>
+</body>
+</html>

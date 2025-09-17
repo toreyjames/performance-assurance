@@ -1,0 +1,399 @@
+{
+  "plant_name": "Deloitte Chemical Plant - Houston",
+  "plant_type": "Ethylene Production Facility",
+  "capacity": "500,000 tons/year ethylene",
+  "units": [
+    {
+      "unit_id": "UNIT_100",
+      "unit_name": "Furnace Area",
+      "description": "Ethylene Cracking Furnaces",
+      "total_equipment": 25,
+      "mapped_equipment": 8,
+      "coverage_percentage": 32,
+      "equipment": [
+        {
+          "tag": "F-101A",
+          "name": "Furnace A",
+          "type": "FURNACE",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "PANDID", "CMMS", "DCS"],
+          "criticality": "CRITICAL"
+        },
+        {
+          "tag": "F-101B",
+          "name": "Furnace B",
+          "type": "FURNACE",
+          "status": "MISSING",
+          "sources": [],
+          "criticality": "CRITICAL"
+        },
+        {
+          "tag": "F-101C",
+          "name": "Furnace C",
+          "type": "FURNACE",
+          "status": "MISSING",
+          "sources": [],
+          "criticality": "CRITICAL"
+        },
+        {
+          "tag": "F-101D",
+          "name": "Furnace D",
+          "type": "FURNACE",
+          "status": "MISSING",
+          "sources": [],
+          "criticality": "CRITICAL"
+        },
+        {
+          "tag": "TT-001",
+          "name": "Furnace A Outlet Temperature",
+          "type": "TEMPERATURE_SENSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "DCS"],
+          "criticality": "HIGH"
+        },
+        {
+          "tag": "PT-002",
+          "name": "Furnace A Outlet Pressure",
+          "type": "PRESSURE_SENSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "DCS"],
+          "criticality": "HIGH"
+        },
+        {
+          "tag": "FT-003",
+          "name": "Furnace A Feed Flow",
+          "type": "FLOW_SENSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "DCS"],
+          "criticality": "HIGH"
+        },
+        {
+          "tag": "FV-101A",
+          "name": "Furnace A Feed Control Valve",
+          "type": "CONTROL_VALVE",
+          "status": "MAPPED",
+          "sources": ["PANDID", "CMMS", "DCS"],
+          "criticality": "HIGH"
+        }
+      ],
+      "missing_equipment": [
+        {
+          "tag": "F-101B/C/D",
+          "name": "Furnaces B, C, D",
+          "type": "FURNACE",
+          "criticality": "CRITICAL",
+          "impact": "Complete furnace visibility"
+        },
+        {
+          "tag": "E-101A-D",
+          "name": "Furnace Heat Exchangers",
+          "type": "HEAT_EXCHANGER",
+          "criticality": "HIGH",
+          "impact": "Energy efficiency monitoring"
+        },
+        {
+          "tag": "PSV-101A-D",
+          "name": "Furnace Pressure Relief Valves",
+          "type": "SAFETY_VALVE",
+          "criticality": "CRITICAL",
+          "impact": "Safety system integrity"
+        }
+      ]
+    },
+    {
+      "unit_id": "UNIT_200",
+      "unit_name": "Separation Area",
+      "description": "Compression & Distillation",
+      "total_equipment": 35,
+      "mapped_equipment": 6,
+      "coverage_percentage": 17,
+      "equipment": [
+        {
+          "tag": "C-201",
+          "name": "Compressor C-201",
+          "type": "COMPRESSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "PANDID", "CMMS", "DCS"],
+          "criticality": "CRITICAL"
+        },
+        {
+          "tag": "T-201",
+          "name": "Ethylene-Ethane Column",
+          "type": "DISTILLATION_COLUMN",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "PANDID"],
+          "criticality": "CRITICAL"
+        },
+        {
+          "tag": "PT-101",
+          "name": "Compressor Suction Pressure",
+          "type": "PRESSURE_SENSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "DCS"],
+          "criticality": "HIGH"
+        },
+        {
+          "tag": "TT-102",
+          "name": "Compressor Discharge Temperature",
+          "type": "TEMPERATURE_SENSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "DCS"],
+          "criticality": "HIGH"
+        },
+        {
+          "tag": "LT-201",
+          "name": "Column T-201 Level",
+          "type": "LEVEL_SENSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "DCS"],
+          "criticality": "HIGH"
+        },
+        {
+          "tag": "PIC-201",
+          "name": "Compressor Pressure Control",
+          "type": "CONTROL_LOOP",
+          "status": "MAPPED",
+          "sources": ["DCS"],
+          "criticality": "HIGH"
+        }
+      ],
+      "missing_equipment": [
+        {
+          "tag": "C-202/203",
+          "name": "Compressors C-202, C-203",
+          "type": "COMPRESSOR",
+          "criticality": "CRITICAL",
+          "impact": "Complete compression train"
+        },
+        {
+          "tag": "T-202-T206",
+          "name": "Distillation Columns T-202 to T-206",
+          "type": "DISTILLATION_COLUMN",
+          "criticality": "CRITICAL",
+          "impact": "Complete separation train"
+        },
+        {
+          "tag": "E-201-E210",
+          "name": "Heat Exchangers E-201 to E-210",
+          "type": "HEAT_EXCHANGER",
+          "criticality": "HIGH",
+          "impact": "Heat integration network"
+        }
+      ]
+    },
+    {
+      "unit_id": "UNIT_300",
+      "unit_name": "Utilities",
+      "description": "Boilers, Pumps, Cooling",
+      "total_equipment": 20,
+      "mapped_equipment": 4,
+      "coverage_percentage": 20,
+      "equipment": [
+        {
+          "tag": "B-301",
+          "name": "Boiler B-301",
+          "type": "BOILER",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "PLC"],
+          "criticality": "HIGH"
+        },
+        {
+          "tag": "P-301",
+          "name": "Cooling Water Pump",
+          "type": "PUMP",
+          "status": "MAPPED",
+          "sources": ["PANDID", "CMMS", "PLC"],
+          "criticality": "MEDIUM"
+        },
+        {
+          "tag": "PT-301",
+          "name": "Boiler Steam Pressure",
+          "type": "PRESSURE_SENSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN", "PLC"],
+          "criticality": "HIGH"
+        },
+        {
+          "tag": "BOILER_B301_FIRE_ALARM",
+          "name": "Boiler Fire Alarm",
+          "type": "ALARM_POINT",
+          "status": "MAPPED",
+          "sources": ["PLC"],
+          "criticality": "CRITICAL"
+        }
+      ],
+      "missing_equipment": [
+        {
+          "tag": "B-302/303",
+          "name": "Boilers B-302, B-303",
+          "type": "BOILER",
+          "criticality": "HIGH",
+          "impact": "Steam system redundancy"
+        },
+        {
+          "tag": "P-302-P310",
+          "name": "Utility Pumps P-302 to P-310",
+          "type": "PUMP",
+          "criticality": "MEDIUM",
+          "impact": "Complete utility system"
+        },
+        {
+          "tag": "CT-301",
+          "name": "Cooling Tower CT-301",
+          "type": "COOLING_TOWER",
+          "criticality": "HIGH",
+          "impact": "Cooling water system"
+        }
+      ]
+    },
+    {
+      "unit_id": "UNIT_400",
+      "unit_name": "Storage & Loading",
+      "description": "Product Storage & Loading",
+      "total_equipment": 15,
+      "mapped_equipment": 1,
+      "coverage_percentage": 7,
+      "equipment": [
+        {
+          "tag": "T-401",
+          "name": "Storage Tank T-401",
+          "type": "STORAGE_TANK",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN"],
+          "criticality": "MEDIUM"
+        },
+        {
+          "tag": "LT-401",
+          "name": "Tank T-401 Level",
+          "type": "LEVEL_SENSOR",
+          "status": "MAPPED",
+          "sources": ["HISTORIAN"],
+          "criticality": "MEDIUM"
+        }
+      ],
+      "missing_equipment": [
+        {
+          "tag": "T-402-T410",
+          "name": "Storage Tanks T-402 to T-410",
+          "type": "STORAGE_TANK",
+          "criticality": "MEDIUM",
+          "impact": "Complete storage system"
+        },
+        {
+          "tag": "L-401-L405",
+          "name": "Loading Stations L-401 to L-405",
+          "type": "LOADING_STATION",
+          "criticality": "MEDIUM",
+          "impact": "Product loading operations"
+        }
+      ]
+    }
+  ],
+  "safety_systems": {
+    "total_systems": 8,
+    "mapped_systems": 1,
+    "coverage_percentage": 12,
+    "systems": [
+      {
+        "system_name": "Emergency Shutdown (ESD)",
+        "status": "MISSING",
+        "criticality": "CRITICAL",
+        "components": ["ESD-001", "ESD-002", "ESD-003"],
+        "impact": "Plant safety integrity"
+      },
+      {
+        "system_name": "Fire & Gas Detection",
+        "status": "MISSING",
+        "criticality": "CRITICAL",
+        "components": ["FGS-001", "FGS-002", "FGS-003"],
+        "impact": "Fire safety monitoring"
+      },
+      {
+        "system_name": "Pressure Relief System",
+        "status": "MISSING",
+        "criticality": "CRITICAL",
+        "components": ["PSV-001", "PSV-002", "PSV-003"],
+        "impact": "Overpressure protection"
+      },
+      {
+        "system_name": "Boiler Safety",
+        "status": "PARTIAL",
+        "criticality": "HIGH",
+        "components": ["BOILER_B301_FIRE_ALARM"],
+        "impact": "Boiler safety monitoring"
+      }
+    ]
+  },
+  "supporting_systems": {
+    "total_systems": 6,
+    "mapped_systems": 0,
+    "coverage_percentage": 0,
+    "systems": [
+      {
+        "system_name": "Electrical Distribution",
+        "status": "MISSING",
+        "criticality": "HIGH",
+        "impact": "Power system monitoring"
+      },
+      {
+        "system_name": "Instrument Air",
+        "status": "MISSING",
+        "criticality": "HIGH",
+        "impact": "Control system reliability"
+      },
+      {
+        "system_name": "Cooling Water",
+        "status": "PARTIAL",
+        "criticality": "MEDIUM",
+        "impact": "Process cooling"
+      },
+      {
+        "system_name": "Flare System",
+        "status": "MISSING",
+        "criticality": "HIGH",
+        "impact": "Emergency relief"
+      }
+    ]
+  },
+  "data_sources": {
+    "historian": {
+      "total_tags": 8,
+      "coverage": "Process variables only",
+      "status": "PARTIAL"
+    },
+    "plc": {
+      "total_points": 11,
+      "coverage": "Utilities I/O only",
+      "status": "PARTIAL"
+    },
+    "pandid": {
+      "total_objects": 6,
+      "coverage": "Major equipment only",
+      "status": "PARTIAL"
+    },
+    "cmm": {
+      "total_assets": 5,
+      "coverage": "Critical equipment only",
+      "status": "PARTIAL"
+    },
+    "dcs": {
+      "total_loops": 5,
+      "coverage": "Control loops only",
+      "status": "PARTIAL"
+    }
+  },
+  "overall_metrics": {
+    "total_equipment": 95,
+    "mapped_equipment": 19,
+    "overall_coverage": 20,
+    "critical_equipment_mapped": 8,
+    "critical_equipment_total": 25,
+    "critical_coverage": 32,
+    "safety_systems_mapped": 1,
+    "safety_systems_total": 8,
+    "safety_coverage": 12
+  }
+}
+
+
+

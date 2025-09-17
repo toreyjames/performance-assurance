@@ -1,0 +1,196 @@
+{
+  "source": "Allen-Bradley ControlLogix L5X Export",
+  "plant": "Deloitte Chemical Plant - Houston",
+  "export_date": "2024-09-11T10:30:00Z",
+  "project_name": "Deloitte_Chemical_Plant_Utilities",
+  "controller": "ControlLogix_5570",
+  "firmware_version": "32.11",
+  "io_modules": [
+    {
+      "module_name": "DI_16_Module_1",
+      "module_type": "1756-IB16",
+      "rack": 0,
+      "slot": 1,
+      "description": "Digital Input Module - Unit 300 Utilities",
+      "io_points": [
+        {
+          "address": "Local:1:I.Data.0",
+          "symbol": "BOILER_B301_FIRE_ALARM",
+          "data_type": "BOOL",
+          "comment": "Boiler B-301 Fire Detection Alarm",
+          "physical_location": "Boiler House - Fire Panel",
+          "wiring_diagram": "300-WD-001",
+          "terminal_block": "TB-301-01",
+          "terminal": "01",
+          "wire_number": "W301-001",
+          "cable": "C301-001",
+          "conduit": "CON-301-001"
+        },
+        {
+          "address": "Local:1:I.Data.1",
+          "symbol": "BOILER_B301_LOW_WATER_ALARM",
+          "data_type": "BOOL",
+          "comment": "Boiler B-301 Low Water Level Alarm",
+          "physical_location": "Boiler B-301 - Water Level Switch",
+          "wiring_diagram": "300-WD-002",
+          "terminal_block": "TB-301-02",
+          "terminal": "01",
+          "wire_number": "W301-002",
+          "cable": "C301-002",
+          "conduit": "CON-301-002"
+        },
+        {
+          "address": "Local:1:I.Data.2",
+          "symbol": "PUMP_P301_RUNNING",
+          "data_type": "BOOL",
+          "comment": "Pump P-301 Running Status",
+          "physical_location": "Pump P-301 - Motor Starter",
+          "wiring_diagram": "300-WD-003",
+          "terminal_block": "TB-301-03",
+          "terminal": "01",
+          "wire_number": "W301-003",
+          "cable": "C301-003",
+          "conduit": "CON-301-003"
+        },
+        {
+          "address": "Local:1:I.Data.3",
+          "symbol": "PUMP_P301_ALARM",
+          "data_type": "BOOL",
+          "comment": "Pump P-301 Alarm Status",
+          "physical_location": "Pump P-301 - Motor Protection",
+          "wiring_diagram": "300-WD-004",
+          "terminal_block": "TB-301-04",
+          "terminal": "01",
+          "wire_number": "W301-004",
+          "cable": "C301-004",
+          "conduit": "CON-301-004"
+        }
+      ]
+    },
+    {
+      "module_name": "DO_16_Module_1",
+      "module_type": "1756-OB16",
+      "rack": 0,
+      "slot": 2,
+      "description": "Digital Output Module - Unit 300 Utilities",
+      "io_points": [
+        {
+          "address": "Local:2:O.Data.0",
+          "symbol": "BOILER_B301_FUEL_VALVE_OPEN",
+          "data_type": "BOOL",
+          "comment": "Boiler B-301 Fuel Valve Open Command",
+          "physical_location": "Boiler B-301 - Fuel Valve Actuator",
+          "wiring_diagram": "300-WD-005",
+          "terminal_block": "TB-301-05",
+          "terminal": "01",
+          "wire_number": "W301-005",
+          "cable": "C301-005",
+          "conduit": "CON-301-005"
+        },
+        {
+          "address": "Local:2:O.Data.1",
+          "symbol": "PUMP_P301_START",
+          "data_type": "BOOL",
+          "comment": "Pump P-301 Start Command",
+          "physical_location": "Pump P-301 - Motor Starter",
+          "wiring_diagram": "300-WD-006",
+          "terminal_block": "TB-301-06",
+          "terminal": "01",
+          "wire_number": "W301-006",
+          "cable": "C301-006",
+          "conduit": "CON-301-006"
+        },
+        {
+          "address": "Local:2:O.Data.2",
+          "symbol": "PUMP_P301_STOP",
+          "data_type": "BOOL",
+          "comment": "Pump P-301 Stop Command",
+          "physical_location": "Pump P-301 - Motor Starter",
+          "wiring_diagram": "300-WD-007",
+          "terminal_block": "TB-301-07",
+          "terminal": "01",
+          "wire_number": "W301-007",
+          "cable": "C301-007",
+          "conduit": "CON-301-007"
+        },
+        {
+          "address": "Local:2:O.Data.3",
+          "symbol": "COOLING_TOWER_FAN_START",
+          "data_type": "BOOL",
+          "comment": "Cooling Tower Fan Start Command",
+          "physical_location": "Cooling Tower - Fan Motor Starter",
+          "wiring_diagram": "300-WD-008",
+          "terminal_block": "TB-301-08",
+          "terminal": "01",
+          "wire_number": "W301-008",
+          "cable": "C301-008",
+          "conduit": "CON-301-008"
+        }
+      ]
+    },
+    {
+      "module_name": "AI_8_Module_1",
+      "module_type": "1756-IF8",
+      "rack": 0,
+      "slot": 3,
+      "description": "Analog Input Module - Unit 100 Process",
+      "io_points": [
+        {
+          "address": "Local:3:I.Ch0Data",
+          "symbol": "FURNACE_F101A_TEMP_RAW",
+          "data_type": "REAL",
+          "comment": "Furnace F-101A Temperature Raw Value",
+          "physical_location": "Furnace F-101A - Temperature Transmitter",
+          "wiring_diagram": "100-WD-001",
+          "terminal_block": "TB-101-01",
+          "terminal": "01",
+          "wire_number": "W101-001",
+          "cable": "C101-001",
+          "conduit": "CON-101-001",
+          "scaling_min": 0.0,
+          "scaling_max": 1000.0,
+          "engineering_min": 0.0,
+          "engineering_max": 1000.0,
+          "units": "DEG_C"
+        },
+        {
+          "address": "Local:3:I.Ch1Data",
+          "symbol": "FURNACE_F101A_PRESS_RAW",
+          "data_type": "REAL",
+          "comment": "Furnace F-101A Pressure Raw Value",
+          "physical_location": "Furnace F-101A - Pressure Transmitter",
+          "wiring_diagram": "100-WD-002",
+          "terminal_block": "TB-101-02",
+          "terminal": "01",
+          "wire_number": "W101-002",
+          "cable": "C101-002",
+          "conduit": "CON-101-002",
+          "scaling_min": 0.0,
+          "scaling_max": 300.0,
+          "engineering_min": 0.0,
+          "engineering_max": 300.0,
+          "units": "KPA"
+        },
+        {
+          "address": "Local:3:I.Ch2Data",
+          "symbol": "FURNACE_F101A_FLOW_RAW",
+          "data_type": "REAL",
+          "comment": "Furnace F-101A Flow Raw Value",
+          "physical_location": "Furnace F-101A - Flow Transmitter",
+          "wiring_diagram": "100-WD-003",
+          "terminal_block": "TB-101-03",
+          "terminal": "01",
+          "wire_number": "W101-003",
+          "cable": "C101-003",
+          "conduit": "CON-101-003",
+          "scaling_min": 0.0,
+          "scaling_max": 60000.0,
+          "engineering_min": 0.0,
+          "engineering_max": 60000.0,
+          "units": "KG_PER_HR"
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,279 @@
+{
+  "source": "SAP PM CMMS Export",
+  "plant": "Deloitte Chemical Plant - Houston",
+  "export_date": "2024-09-11T10:30:00Z",
+  "functional_location": "PLANT_A",
+  "assets": [
+    {
+      "asset_id": "ASSET-001",
+      "asset_name": "Furnace F-101A Temperature Transmitter",
+      "asset_type": "INSTRUMENT",
+      "functional_location": "PLANT_A/UNIT_100/FURNACE/F101A",
+      "equipment_category": "PRESSURE_TEMPERATURE",
+      "manufacturer": "Rosemount",
+      "model": "3144P",
+      "serial_number": "RM001234",
+      "part_number": "3144P-1A2B3C4D",
+      "installation_date": "2020-03-15",
+      "warranty_expiry": "2025-03-15",
+      "last_maintenance": "2024-01-15",
+      "next_maintenance": "2024-07-15",
+      "maintenance_interval": "6 months",
+      "status": "ACTIVE",
+      "criticality": "HIGH",
+      "location": "Furnace F-101A Outlet",
+      "coordinates": {"x": 1250, "y": 850, "z": 12.5},
+      "specifications": {
+        "measurement_type": "TEMPERATURE",
+        "range_min": 0,
+        "range_max": 1000,
+        "units": "DEG_C",
+        "accuracy": "0.1",
+        "response_time": "0.5",
+        "output_signal": "4-20mA",
+        "power_supply": "24VDC",
+        "process_connection": "1/2 inch NPT",
+        "electrical_connection": "1/2 inch NPT",
+        "hazardous_area": "Class I Div 1",
+        "explosion_proof": true
+      },
+      "maintenance_history": [
+        {
+          "date": "2024-01-15",
+          "work_order": "WO-2024-001",
+          "activity": "CALIBRATION",
+          "technician": "John Smith",
+          "status": "COMPLETED",
+          "notes": "Calibration within tolerance"
+        },
+        {
+          "date": "2023-07-15",
+          "work_order": "WO-2023-045",
+          "activity": "PREVENTIVE_MAINTENANCE",
+          "technician": "Mike Johnson",
+          "status": "COMPLETED",
+          "notes": "Cleaned sensor, checked connections"
+        }
+      ],
+      "spare_parts": [
+        {
+          "part_number": "RM001234-SENSOR",
+          "description": "Temperature Sensor Element",
+          "quantity_on_hand": 2,
+          "unit_cost": 1250.00,
+          "supplier": "Emerson Process Management"
+        }
+      ]
+    },
+    {
+      "asset_id": "ASSET-002",
+      "asset_name": "Furnace F-101A Pressure Transmitter",
+      "asset_type": "INSTRUMENT",
+      "functional_location": "PLANT_A/UNIT_100/FURNACE/F101A",
+      "equipment_category": "PRESSURE_TEMPERATURE",
+      "manufacturer": "Rosemount",
+      "model": "3051S",
+      "serial_number": "RM002345",
+      "part_number": "3051S-1A2B3C4D",
+      "installation_date": "2020-03-15",
+      "warranty_expiry": "2025-03-15",
+      "last_maintenance": "2024-02-01",
+      "next_maintenance": "2024-08-01",
+      "maintenance_interval": "6 months",
+      "status": "ACTIVE",
+      "criticality": "HIGH",
+      "location": "Furnace F-101A Outlet",
+      "coordinates": {"x": 1250, "y": 850, "z": 12.5},
+      "specifications": {
+        "measurement_type": "PRESSURE",
+        "range_min": 0,
+        "range_max": 300,
+        "units": "KPA",
+        "accuracy": "0.075",
+        "response_time": "0.2",
+        "output_signal": "4-20mA",
+        "power_supply": "24VDC",
+        "process_connection": "1/2 inch NPT",
+        "electrical_connection": "1/2 inch NPT",
+        "hazardous_area": "Class I Div 1",
+        "explosion_proof": true
+      },
+      "maintenance_history": [
+        {
+          "date": "2024-02-01",
+          "work_order": "WO-2024-015",
+          "activity": "CALIBRATION",
+          "technician": "Sarah Wilson",
+          "status": "COMPLETED",
+          "notes": "Calibration completed, within tolerance"
+        }
+      ],
+      "spare_parts": [
+        {
+          "part_number": "RM002345-SENSOR",
+          "description": "Pressure Sensor Element",
+          "quantity_on_hand": 1,
+          "unit_cost": 1850.00,
+          "supplier": "Emerson Process Management"
+        }
+      ]
+    },
+    {
+      "asset_id": "ASSET-003",
+      "asset_name": "Compressor C-201",
+      "asset_type": "ROTATING_EQUIPMENT",
+      "functional_location": "PLANT_A/UNIT_200/COMPRESSOR/C201",
+      "equipment_category": "COMPRESSOR",
+      "manufacturer": "Elliott",
+      "model": "E-45",
+      "serial_number": "ELL001234",
+      "part_number": "E-45-50000",
+      "installation_date": "2020-04-20",
+      "warranty_expiry": "2025-04-20",
+      "last_maintenance": "2024-03-10",
+      "next_maintenance": "2024-09-10",
+      "maintenance_interval": "6 months",
+      "status": "ACTIVE",
+      "criticality": "CRITICAL",
+      "location": "Unit 200 - Compression Area",
+      "coordinates": {"x": 2000, "y": 1200, "z": 0},
+      "specifications": {
+        "compressor_type": "CENTRIFUGAL",
+        "design_capacity": 45000,
+        "design_pressure_inlet": 150,
+        "design_pressure_outlet": 800,
+        "design_temperature": 400,
+        "material": "Stainless Steel 316",
+        "efficiency": 85,
+        "driver_type": "STEAM_TURBINE",
+        "driver_power": 5000,
+        "driver_rpm": 3600
+      },
+      "maintenance_history": [
+        {
+          "date": "2024-03-10",
+          "work_order": "WO-2024-025",
+          "activity": "OVERHAUL",
+          "technician": "Bob Davis",
+          "status": "COMPLETED",
+          "notes": "Complete overhaul, bearings replaced"
+        }
+      ],
+      "spare_parts": [
+        {
+          "part_number": "ELL001234-BEARING",
+          "description": "Main Bearing Assembly",
+          "quantity_on_hand": 1,
+          "unit_cost": 15000.00,
+          "supplier": "Elliott Company"
+        }
+      ]
+    },
+    {
+      "asset_id": "ASSET-004",
+      "asset_name": "Control Valve FV-101A",
+      "asset_type": "VALVE",
+      "functional_location": "PLANT_A/UNIT_100/FURNACE/F101A",
+      "equipment_category": "CONTROL_VALVE",
+      "manufacturer": "Fisher",
+      "model": "GLOBE_12_150",
+      "serial_number": "FV001234",
+      "part_number": "GLOBE-12-150-316",
+      "installation_date": "2020-03-15",
+      "warranty_expiry": "2025-03-15",
+      "last_maintenance": "2024-01-20",
+      "next_maintenance": "2024-07-20",
+      "maintenance_interval": "6 months",
+      "status": "ACTIVE",
+      "criticality": "HIGH",
+      "location": "Furnace F-101A Inlet",
+      "coordinates": {"x": 900, "y": 850, "z": 0},
+      "specifications": {
+        "valve_type": "GLOBE",
+        "valve_size": "12 inch",
+        "valve_class": "150#",
+        "material": "Stainless Steel 316",
+        "trim_material": "Stainless Steel 316",
+        "actuator_type": "PNEUMATIC",
+        "actuator_manufacturer": "Fisher",
+        "actuator_model": "667",
+        "fail_position": "FAIL_CLOSE",
+        "cv": 1200,
+        "rangeability": "50:1"
+      },
+      "maintenance_history": [
+        {
+          "date": "2024-01-20",
+          "work_order": "WO-2024-010",
+          "activity": "VALVE_STROKE_TEST",
+          "technician": "Lisa Brown",
+          "status": "COMPLETED",
+          "notes": "Valve stroke test completed, within spec"
+        }
+      ],
+      "spare_parts": [
+        {
+          "part_number": "FV001234-TRIM",
+          "description": "Valve Trim Assembly",
+          "quantity_on_hand": 1,
+          "unit_cost": 8500.00,
+          "supplier": "Fisher Controls"
+        }
+      ]
+    },
+    {
+      "asset_id": "ASSET-005",
+      "asset_name": "Pump P-301",
+      "asset_type": "ROTATING_EQUIPMENT",
+      "functional_location": "PLANT_A/UNIT_300/UTILITIES/P301",
+      "equipment_category": "PUMP",
+      "manufacturer": "Goulds",
+      "model": "3196",
+      "serial_number": "GOU001234",
+      "part_number": "3196-8x6x14",
+      "installation_date": "2020-05-01",
+      "warranty_expiry": "2025-05-01",
+      "last_maintenance": "2024-02-15",
+      "next_maintenance": "2024-08-15",
+      "maintenance_interval": "6 months",
+      "status": "ACTIVE",
+      "criticality": "MEDIUM",
+      "location": "Unit 300 - Utilities",
+      "coordinates": {"x": 3000, "y": 2000, "z": 0},
+      "specifications": {
+        "pump_type": "CENTRIFUGAL",
+        "pump_size": "8x6x14",
+        "design_capacity": 5000,
+        "design_head": 50,
+        "design_pressure": 10,
+        "design_temperature": 40,
+        "material": "Cast Iron",
+        "impeller_material": "Bronze",
+        "seal_type": "MECHANICAL",
+        "driver_type": "ELECTRIC_MOTOR",
+        "driver_power": 75,
+        "driver_rpm": 1800
+      },
+      "maintenance_history": [
+        {
+          "date": "2024-02-15",
+          "work_order": "WO-2024-020",
+          "activity": "BEARING_REPLACEMENT",
+          "technician": "Tom Wilson",
+          "status": "COMPLETED",
+          "notes": "Bearing replacement completed"
+        }
+      ],
+      "spare_parts": [
+        {
+          "part_number": "GOU001234-BEARING",
+          "description": "Pump Bearing Assembly",
+          "quantity_on_hand": 2,
+          "unit_cost": 450.00,
+          "supplier": "Goulds Pumps"
+        }
+      ]
+    }
+  ]
+}
+

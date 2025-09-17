@@ -1,0 +1,174 @@
+{
+  "source": "AutoCAD P&ID Export",
+  "plant": "Deloitte Chemical Plant - Houston",
+  "export_date": "2024-09-11T10:30:00Z",
+  "drawing_number": "100-PID-001",
+  "revision": "Rev C",
+  "title": "Ethylene Cracker - Furnace Section",
+  "scale": "1:100",
+  "sheet_size": "A1",
+  "objects": [
+    {
+      "object_id": "FURNACE-001",
+      "object_type": "FURNACE",
+      "tag": "F-101A",
+      "description": "Ethylene Cracking Furnace A",
+      "location": "Unit 100 - Furnace Area",
+      "coordinates": {"x": 1250, "y": 850},
+      "properties": {
+        "furnace_type": "RADIANT_WALL",
+        "fuel_type": "NATURAL_GAS",
+        "design_capacity": "50000",
+        "design_pressure": "150",
+        "design_temperature": "900",
+        "material": "Stainless Steel 304H",
+        "insulation": "Ceramic Fiber",
+        "burners": 24,
+        "manufacturer": "Foster Wheeler",
+        "model": "FW-50000",
+        "serial_number": "FW-2020-001",
+        "installation_date": "2020-03-15"
+      },
+      "connections": [
+        {"from": "PIPE-001", "to": "FURNACE-001", "type": "FEED_INLET"},
+        {"from": "FURNACE-001", "to": "PIPE-002", "type": "PRODUCT_OUTLET"}
+      ]
+    },
+    {
+      "object_id": "PIPE-001",
+      "object_type": "PIPELINE",
+      "tag": "P-101A",
+      "description": "Ethane Feed Line to Furnace F-101A",
+      "location": "Unit 100 - Furnace Area",
+      "coordinates": {"x": 1000, "y": 850},
+      "properties": {
+        "pipe_size": "12 inch",
+        "pipe_schedule": "40",
+        "material": "Carbon Steel A106",
+        "design_pressure": "200",
+        "design_temperature": "400",
+        "insulation": "Mineral Wool",
+        "insulation_thickness": "2 inch",
+        "fluid": "ETHANE",
+        "flow_direction": "TO_FURNACE",
+        "line_class": "150#"
+      },
+      "connections": [
+        {"from": "VALVE-001", "to": "PIPE-001", "type": "DOWNSTREAM"},
+        {"from": "PIPE-001", "to": "FURNACE-001", "type": "UPSTREAM"}
+      ]
+    },
+    {
+      "object_id": "VALVE-001",
+      "object_type": "VALVE",
+      "tag": "FV-101A",
+      "description": "Ethane Feed Control Valve to Furnace F-101A",
+      "location": "Unit 100 - Furnace Area",
+      "coordinates": {"x": 900, "y": 850},
+      "properties": {
+        "valve_type": "GLOBE",
+        "valve_size": "12 inch",
+        "valve_class": "150#",
+        "material": "Stainless Steel 316",
+        "trim_material": "Stainless Steel 316",
+        "actuator_type": "PNEUMATIC",
+        "actuator_manufacturer": "Fisher",
+        "actuator_model": "667",
+        "fail_position": "FAIL_CLOSE",
+        "cv": "1200",
+        "rangeability": "50:1",
+        "manufacturer": "Fisher",
+        "model": "GLOBE_12_150",
+        "serial_number": "FV-2020-001"
+      },
+      "connections": [
+        {"from": "VALVE-001", "to": "PIPE-001", "type": "UPSTREAM"},
+        {"from": "PIPE-003", "to": "VALVE-001", "type": "DOWNSTREAM"}
+      ]
+    },
+    {
+      "object_id": "COMPRESSOR-001",
+      "object_type": "COMPRESSOR",
+      "tag": "C-201",
+      "description": "Cracked Gas Compressor - First Stage",
+      "location": "Unit 200 - Compression Area",
+      "coordinates": {"x": 2000, "y": 1200},
+      "properties": {
+        "compressor_type": "CENTRIFUGAL",
+        "driver_type": "STEAM_TURBINE",
+        "design_capacity": "45000",
+        "design_pressure_inlet": "150",
+        "design_pressure_outlet": "800",
+        "design_temperature": "400",
+        "material": "Stainless Steel 316",
+        "manufacturer": "Elliott",
+        "model": "E-45",
+        "serial_number": "ELL-2020-001",
+        "installation_date": "2020-04-20",
+        "efficiency": "85"
+      },
+      "connections": [
+        {"from": "PIPE-010", "to": "COMPRESSOR-001", "type": "SUCTION"},
+        {"from": "COMPRESSOR-001", "to": "PIPE-011", "type": "DISCHARGE"}
+      ]
+    },
+    {
+      "object_id": "COLUMN-001",
+      "object_type": "DISTILLATION_COLUMN",
+      "tag": "T-201",
+      "description": "Ethylene-Ethane Separation Column",
+      "location": "Unit 200 - Separation Area",
+      "coordinates": {"x": 2500, "y": 1500},
+      "properties": {
+        "column_type": "DISTILLATION",
+        "diameter": "3.5 meter",
+        "height": "45 meter",
+        "trays": 60,
+        "tray_type": "SIEVE",
+        "material": "Stainless Steel 316L",
+        "design_pressure": "2000",
+        "design_temperature": "200",
+        "operating_pressure": "1800",
+        "operating_temperature": "180",
+        "manufacturer": "Koch-Glitsch",
+        "model": "KG-3.5-60",
+        "serial_number": "KG-2020-001"
+      },
+      "connections": [
+        {"from": "PIPE-015", "to": "COLUMN-001", "type": "FEED"},
+        {"from": "COLUMN-001", "to": "PIPE-016", "type": "OVERHEAD"},
+        {"from": "COLUMN-001", "to": "PIPE-017", "type": "BOTTOMS"}
+      ]
+    },
+    {
+      "object_id": "PUMP-001",
+      "object_type": "PUMP",
+      "tag": "P-301",
+      "description": "Cooling Water Circulation Pump",
+      "location": "Unit 300 - Utilities",
+      "coordinates": {"x": 3000, "y": 2000},
+      "properties": {
+        "pump_type": "CENTRIFUGAL",
+        "pump_size": "8x6x14",
+        "design_capacity": "5000",
+        "design_head": "50",
+        "design_pressure": "10",
+        "design_temperature": "40",
+        "material": "Cast Iron",
+        "impeller_material": "Bronze",
+        "seal_type": "MECHANICAL",
+        "driver_type": "ELECTRIC_MOTOR",
+        "driver_power": "75",
+        "driver_rpm": "1800",
+        "manufacturer": "Goulds",
+        "model": "3196",
+        "serial_number": "GOU-2020-001"
+      },
+      "connections": [
+        {"from": "PUMP-001", "to": "PIPE-020", "type": "DISCHARGE"},
+        {"from": "PIPE-021", "to": "PUMP-001", "type": "SUCTION"}
+      ]
+    }
+  ]
+}
+
